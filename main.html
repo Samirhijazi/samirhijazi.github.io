@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samir Hijazi - Software Engineer & AI Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        section {
+            padding: 60px 50px;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #667eea;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .skill-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .skill-card li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #fff;
+            font-size: 1.2em;
+        }
+
+        .about-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-content strong {
+            color: #667eea;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-size: 1.1em;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #e9ecef;
+        }
+
+        .contact-item strong {
+            color: #667eea;
+            min-width: 100px;
+        }
+
+        .contact-item a {
+            color: #764ba2;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 40px 25px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Samir Hijazi</h1>
+            <p class="tagline">Software engineer & Junior AI Engineer | Agentic Design Specialist</p>
+            <p class="subtitle">Building intelligent systems with Python, LangChain, and cutting-edge AI frameworks</p>
+        </header>
+
+        <div class="content">
+            <section id="about">
+                <h2>About Me</h2>
+                <div class="about-content">
+                    <p>I'm an aspiring AI engineer with a passion for <strong>agentic design</strong> and building intelligent systems that can autonomously solve complex problems. Currently learning and developing expertise in modern AI technologies, I'm eager to contribute to innovative projects as a <strong>Junior AI Engineer</strong>.</p>
+                    <br>
+                    <p>My focus is on creating AI agents that can reason, plan, and execute tasks using state-of-the-art frameworks. I believe in learning by building, and I'm constantly exploring new techniques in AI and machine learning.</p>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>🤖 AI & ML</h3>
+                        <ul>
+                            <li>Agentic Design Patterns</li>
+                            <li>Large Language Models</li>
+                            <li>Machine Learning Fundamentals</li>
+                            <li>Prompt Engineering</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>💻 Tech Stack</h3>
+                        <ul>
+                            <li>Python</li>
+                            <li>LangChain</li>
+                            <li>OpenAI API</li>
+                            <li>Vector Databases</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>🛠️ Tools & Frameworks</h3>
+                        <ul>
+                            <li>Git & GitHub</li>
+                            <li>Jupyter Notebooks</li>
+                            <li>API Integration</li>
+                            <li>Data Processing</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2>Experience & Learning</h2>
+                <div class="about-content">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">Self-Directed AI Learning</h3>
+                    <p style="margin-bottom: 20px;"><em>Ongoing</em></p>
+                    <ul style="list-style-position: inside; color: #555;">
+                        <li>Developing AI agents using LangChain and Python</li>
+                        <li>Implementing agentic design patterns for autonomous task execution</li>
+                        <li>Building projects with LLM APIs and orchestration frameworks</li>
+                        <li>Studying prompt engineering and AI system design</li>
+                    </ul>
+                    <br>
+                    <p><strong>Key Focus Areas:</strong> Multi-agent systems, tool use, memory management, and creating robust AI workflows</p>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>Let's Connect</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>📧 Email:</strong>
+                        <a href="mailto:samirhijazi.123@gmail.com">samirhijazi.123@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>💼 LinkedIn:</strong>
+                        <a href="https://linkedin.com/in/samir-hijazi" target="_blank">linkedin.com/in/samir-hijazi</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>🐙 GitHub:</strong>
+                        <a href="https://github.com/samirhijazi" target="_blank">github.com/samirhijazi</a>
+                    </div>
+                    <!-- <div class="contact-item">
+                        <strong>📄 Resume:</strong>
+                        <a href="./resume.pdf" target="_blank">Download PDF</a>
+                    </div> -->
+                </div>
+                <div class="cta-buttons">
+                    <a href="mailto:samirhijazi.123@gmail.com" class="btn btn-primary">Get In Touch</a>
+                    <a href="https://github.com/samirhijazi" class="btn btn-secondary" target="_blank">View Projects</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
